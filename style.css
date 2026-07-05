@@ -10,7 +10,7 @@ body{
     justify-content: center;
     align-items: center;
     font-family: Arial, sans-serif;
-    background-color: darkred;
+    background-color: rgb(219, 149, 149);
 }
 
 .wrapper{
@@ -32,7 +32,7 @@ body{
     /* background-color: thistle; */
      background-color: aliceblue;
     backdrop-filter: blur(10px);
-    width: 90vw;
+    width: 50vw;
    min-height: 200px;
     /* border: 2px solid black; */
     padding: 20px;
@@ -111,7 +111,7 @@ margin-top: 20px;
 
 .completed{
     text-decoration: line-through;
-    opacity: 0.6 ;
+    /* opacity: 0.6 ; */
 }
 
 .hidden{
@@ -129,10 +129,10 @@ margin-top: 20px;
 
     z-index: 100;
 }
-span{
+/* span{
     background-color: white;
     color: black;
-}
+} */
 
 
 .menu button{
@@ -153,4 +153,14 @@ span{
 .menu-btn{
     display: flex;
     gap: 15px;
+}
+
+
+/* Delete Task */
+.delete-task{
+    border: none;
+    background-color: black;
+    color: white;
+    border-radius: 8px;
+    padding: 12px;
 }
