@@ -24,8 +24,13 @@ if(getBtn.value === ""){
     // save to local storage
     tasks.push(taskText);
     localStorage.setItem("tasks",JSON.stringify(tasks));
-    
 
+    createTask(taskText);
+
+    getBtn.value = "";
+    
+}
+function createTask(taskText) {
         //Create div
         let div = document.createElement('div');
         // Add Class
@@ -56,6 +61,11 @@ if(getBtn.value === ""){
         deleteBtn.addEventListener("click", function(event){
             event.stopPropagation();
             div.remove();
+
+            tasks = tasks.filter(function(task){
+                return task !== taskText;
+            });
+            localStorage.setItem("tasks", JSON.stringify(tasks));
         })
         
         // Complete Task
@@ -92,9 +102,9 @@ if(getBtn.value === ""){
     
 
 
-
-        
     }
+        
+    
 
 
 
@@ -108,7 +118,7 @@ getBtn.addEventListener("keydown", function(e){
 })
 
 // Event listeners
-// addBtn.addEventListener("click", displayTask);
+addBtn.addEventListener("click", displayTask);
 
 
 // local storage event listener
@@ -117,12 +127,8 @@ window.addEventListener("DOMContentLoaded", function(){
     let savedTasks = JSON.parse(localStorage.getItem("tasks"));
     if(savedTasks){
         savedTasks.forEach(function(task){
-            let div = document.createElement("div");
-            div.classList.add("task-item");
-            div.textContent =  task;
-            displayBtn.append(div);
-        });
-        tasks = savedTasks;
+            createTask(task);
+        })
     }
 })
 
